@@ -1,0 +1,55 @@
+/* 文節改行制御（src/scripts/phrase-control）の Layout Control */
+/* 属性はスクリプトが付与するため、PurgeCSS の対象外にする。 */
+/* JavaScript が動かない場合は属性が付かず、既存の改行のまま表示される。 */
+
+/*! purgecss start ignore */
+
+/* soft モード：日本語の文字間の改行を抑え、wbr による改行候補を使う。空白や緊急改行は残る。 */
+/* 収まらない文節は overflow-wrap: anywhere で緊急改行し、テキストを欠落させない。 */
+[data-phrase-processed] {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  line-break: strict;
+  hyphens: none;
+}
+
+/* 除外要素は JavaScript の処理対象外にするだけでなく、親の keep-all の継承も打ち消す。 */
+/* 一律に normal にせず、処理前に記録した段落の値へ戻す。 */
+/* :where() で詳細度を 0 にし、除外要素自身に指定された word-break などは上書きしない。 */
+:where([data-phrase-processed] [data-phrase-excluded]) {
+  word-break: var(--phrase-original-word-break, normal);
+  overflow-wrap: var(--phrase-original-overflow-wrap, normal);
+  line-break: var(--phrase-original-line-break, auto);
+}
+
+/* strict モード：protect の一致箇所を折り返さない。 */
+/* コンテナ幅を超える場合ははみ出すため、短い固有名詞にだけ使う。 */
+.phrase-protected {
+  white-space: nowrap;
+}
+
+/* 比較検証用：?phrase-mode=auto-phrase */
+[data-phrase-compare^="auto-phrase"] {
+  word-break: auto-phrase;
+}
+
+/* 改行候補の可視化（?phrase-visualize）。本文の外側に重ねるため、レイアウトは変わらない */
+.phrase-debug-overlay {
+  position: absolute;
+  inset: 0 auto auto 0;
+  z-index: 2147483647;
+  pointer-events: none;
+}
+
+.phrase-debug-marker {
+  position: absolute;
+  width: 2px;
+  background: #0a84ff;
+}
+
+.phrase-debug-marker[data-source="dictionary"] {
+  width: 3px;
+  background: #ff6b00;
+}
+
+/*! purgecss end ignore */

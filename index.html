@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>phrase-control — ダミー辞書のデモ</title>
+  </head>
+  <body>
+    <main>
+      <h1>phrase-control</h1>
+      <p>登録語はすべてダミーです。src/phrase-control/config.ts で置き換えてください。</p>
+      <nav aria-label="表示モード">
+        <a href="?phrase-mode=normal">通常</a>
+        <a href="?phrase-mode=budoux">BudouXのみ</a>
+        <a href="?phrase-mode=custom">辞書あり</a>
+        <a href="?phrase-mode=custom&amp;phrase-visualize">境界を可視化</a>
+      </nav>
+      <section id="sample" data-phrase="on">
+        <h2>ダミー辞書の適用例</h2>
+        <p id="dummy-replace">ダミー複合語サンプル</p>
+        <p>ダミー商品名とDummy Brandを紹介します。ダミー禁止例とダミー追加例も記法の説明用です。</p>
+        <p id="inline-sample">ダミー<strong>複合語</strong>サンプル</p>
+        <p>この部分は処理対象ですが、<span data-phrase="off">このダミー文章は対象外です。</span></p>
+        <p><code>const dummy = true</code> のようなコードも除外します。</p>
+        <p id="existing-breaks">既存の<wbr>改行候補と<br>明示的な改行を保持します。</p>
+      </section>
+      <section id="strict-sample" data-phrase="on" data-phrase-preset="strict-demo">
+        <h2>strict の例</h2>
+        <p>Dummy Brandをひとまとまりにします。</p>
+      </section>
+      <button id="reset" type="button">元に戻す</button>
+      <button id="apply" type="button">再適用</button>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

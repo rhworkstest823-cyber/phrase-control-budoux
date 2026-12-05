@@ -1,0 +1,27 @@
+/* このファイルはデモの見た目だけに使用します。 */
+body {
+  margin: 0;
+  padding: 1.25rem;
+  font-family: system-ui, sans-serif;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+main {
+  max-width: 44rem;
+  margin-inline: auto;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+section {
+  margin-block: 2rem;
+  padding: 1rem;
+  border: 1px solid #aaa;
+}
+button {
+  font: inherit;
+  margin: 0.25rem;
+  padding: 0.35rem 0.7rem;
+}

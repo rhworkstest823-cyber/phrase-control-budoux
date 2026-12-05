@@ -1,0 +1,27 @@
+{
+  "name": "phrase-control",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "BudouX とカスタム辞書による日本語の改行制御テンプレート",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/core.test.ts",
+    "test:browser": "node tests/browser.mjs"
+  },
+  "dependencies": {
+    "budoux": "0.10.5"
+  },
+  "devDependencies": {
+    "typescript": "6.0.3",
+    "vite": "8.3.4",
+    "tsx": "4.23.15",
+    "playwright": "1.64.0"
+  }
+}
